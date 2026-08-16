@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "configVersion": "1.1.0",
+    "configName": "deskpet-balance-config",
+    "description": "桌宠小屋全部数值配置（C3 参数版）。由 design/gdd/ 三份 GDD 机械导出，禁止手改数值而不同步 GDD；修改任何数值后必须重跑经济推演（见 data/README.md）。",
+    "generatedFrom": [
+      "design/gdd/01-economy-facilities.md",
+      "design/gdd/02-prestige-offline-save.md",
+      "design/gdd/03-desktop-ux.md"
+    ],
+    "units": {
+      "coins": "爱心（当前爱心/本轮累计共用）",
+      "seconds": "秒",
+      "perSecond": "爱心/秒"
+    }
+  },
+  "interaction": {
+    "baseGain": 1,
+    "gainPerLevelBase": 2,
+    "upgradeCostBase": 25,
+    "upgradeCostGrowth": 3,
+    "floorProductionRatio": 0.02,
+    "maxEffectivePerSecond": 5
+  },
+  "facilities": [
+    {
+      "id": "cushion",
+      "name": "柔软坐垫",
+      "baseCost": 80,
+      "costGrowth": 1.15,
+      "productionPerLevel": 1,
+      "unlockRunCoins": 0
+    },
+    {
+      "id": "yarnBall",
+      "name": "毛线球",
+      "baseCost": 8000,
+      "costGrowth": 1.16,
+      "productionPerLevel": 10,
+      "unlockRunCoins": 4000
+    },
+    {
+      "id": "snackMachine",
+      "name": "自动零食机",
+      "baseCost": 120000,
+      "costGrowth": 1.17,
+      "productionPerLevel": 125,
+      "unlockRunCoins": 60000
+    },
+    {
+      "id": "toyRobot",
+      "name": "玩具机器人",
+      "baseCost": 2400000,
+      "costGrowth": 1.18,
+      "productionPerLevel": 1600,
+      "unlockRunCoins": 1200000
+    },
+    {
+      "id": "dreamHouse",
+      "name": "梦幻小屋",
+      "baseCost": 40000000,
+      "costGrowth": 1.2,
+      "productionPerLevel": 20000,
+      "unlockRunCoins": 20000000
+    }
+  ],
+  "quality": {
+    "costBaseMultiplier": 20,
+    "costGrowth": 4.5,
+    "softCapLevel": 10,
+    "costGrowthAfterSoftCap": 5.0,
+    "multiplierBase": 1.5,
+    "milestones": [
+      { "level": 10, "multiplier": 2 },
+      { "level": 25, "multiplier": 2 },
+      { "level": 50, "multiplier": 2 },
+      { "level": 100, "multiplier": 2 }
+    ],
+    "appearanceTiers": [
+      { "minQuality": 0, "asset": "normalSprite" },
+      { "minQuality": 3, "asset": "hqSpritePlusAmbientParticles" },
+      { "minQuality": 5, "asset": "rarePaletteSwap" },
+      { "minQuality": 10, "asset": "specialAnimationLayer" }
+    ]
+  },
+  "prestige": {
+    "unlockRunCoins": 100000000,
+    "starDivisor": 100000000,
+    "starMultiplierPerStar": 0.5,
+    "starMultiplierBase": 1.0,
+    "resetFields": ["coins", "runCoins", "facilityLevels", "facilityQualities", "interactionLevel", "facilityUnlocks", "tempBuffs"],
+    "keptFields": ["memoryStars", "totalCoins", "appearances", "outfits", "decorations", "petName", "achievements", "albumIllustrations", "settings", "focusStatistics", "saveVersion"]
+  },
+  "offline": {
+    "efficiency": 0.75,
+    "maxSeconds": 28800
+  },
+  "mood": {
+    "min": 0,
+    "max": 100,
+    "initial": 80,
+    "floor": 20,
+    "decayPerInterval": 1,
+    "decayIntervalSeconds": 1800,
+    "offlineMaxDecay": 20,
+    "bonusThreshold": 80,
+    "bonusMultiplier": 1.1,
+    "tiers": [
+      { "min": 80, "label": "veryHappy" },
+      { "min": 50, "label": "normal" },
+      { "min": 20, "label": "bored" },
+      { "min": 0, "label": "sleepy" }
+    ]
+  },
+  "events": {
+    "heartBubble": {
+      "intervalMinSeconds": 45,
+      "intervalMaxSeconds": 90,
+      "durationSeconds": 8,
+      "rewardFlat": 20,
+      "rewardProductionMultiplier": 30,
+      "clickThroughAutoRatio": 0.5
+    },
+    "petGift": {
+      "intervalMinSeconds": 1800,
+      "intervalMaxSeconds": 3600,
+      "coinsFlat": 500,
+      "coinsProductionMultiplier": 60
+    },
+    "energySurge": {
+      "intervalMinSeconds": 1200,
+      "intervalMaxSeconds": 1800,
+      "durationSeconds": 30,
+      "productionMultiplier": 1.5
+    }
+  },
+  "focus": {
+    "optionsMinutes": [25, 45, 60],
+    "customAllowed": true,
+    "rewardRatio": 0.2,
+    "rewardCapSeconds": 3600,
+    "partialThreshold": 0.5,
+    "partialRewardRatio": 0.5
+  },
+  "achievements": [
+    { "id": "firstInteraction", "name": "第一次见面", "category": "interaction", "condition": { "type": "interactionCount", "value": 1 }, "unlockCosmetic": "redBow" },
+    { "id": "interaction100", "name": "停不下来", "category": "interaction", "condition": { "type": "interactionCount", "value": 100 }, "unlockCosmetic": null },
+    { "id": "interaction1000", "name": "摸摸大师", "category": "interaction", "condition": { "type": "interactionCount", "value": 1000 }, "unlockCosmetic": "roundGlasses" },
+    { "id": "interaction10000", "name": "最佳伙伴", "category": "interaction", "condition": { "type": "interactionCount", "value": 10000 }, "unlockCosmetic": null },
+    { "id": "hearts1000", "name": "小小心意", "category": "hearts", "condition": { "type": "totalCoins", "value": 1000 }, "unlockCosmetic": null },
+    { "id": "hearts100000", "name": "温暖小屋", "category": "hearts", "condition": { "type": "totalCoins", "value": 100000 }, "unlockCosmetic": null },
+    { "id": "hearts100M", "name": "满满回忆", "category": "hearts", "condition": { "type": "totalCoins", "value": 100000000 }, "unlockCosmetic": null },
+    { "id": "hearts1B", "name": "永远陪伴", "category": "hearts", "condition": { "type": "totalCoins", "value": 1000000000 }, "unlockCosmetic": null },
+    { "id": "cushion10", "name": "舒服的家", "category": "facility", "condition": { "type": "facilityLevel", "facilityId": "cushion", "value": 10 }, "unlockCosmetic": null },
+    { "id": "yarnBall25", "name": "玩具收藏家", "category": "facility", "condition": { "type": "facilityLevel", "facilityId": "yarnBall", "value": 25 }, "unlockCosmetic": null },
+    { "id": "snackMachine50", "name": "自动化生活", "category": "facility", "condition": { "type": "facilityLevel", "facilityId": "snackMachine", "value": 50 }, "unlockCosmetic": null },
+    { "id": "robot100", "name": "未来伙伴", "category": "facility", "condition": { "type": "facilityLevel", "facilityId": "toyRobot", "value": 100 }, "unlockCosmetic": null },
+    { "id": "firstPrestige", "name": "第一张照片", "category": "prestige", "condition": { "type": "prestigeCount", "value": 1 }, "unlockCosmetic": "starHairpin" },
+    { "id": "stars5", "name": "珍贵回忆", "category": "prestige", "condition": { "type": "memoryStars", "value": 5 }, "unlockCosmetic": null },
+    { "id": "stars20", "name": "星光满满", "category": "prestige", "condition": { "type": "memoryStars", "value": 20 }, "unlockCosmetic": null },
+    { "id": "focusOnce", "name": "一起努力", "category": "focus", "condition": { "type": "focusCompletedSessions", "value": 1 }, "unlockCosmetic": null },
+    { "id": "focus10h", "name": "认真工作", "category": "focus", "condition": { "type": "focusTotalSeconds", "value": 36000 }, "unlockCosmetic": "workTie" },
+    { "id": "focus100h", "name": "长期伙伴", "category": "focus", "condition": { "type": "focusTotalSeconds", "value": 360000 }, "unlockCosmetic": null }
+  ]
+}
